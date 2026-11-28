@@ -1,6 +1,6 @@
 'use strict';
 // 単語帳 本体。データはブラウザの localStorage に置く。
-const VERSION = '0.2.0';
+const VERSION = '0.2.1';
 const KEY_CARDS = 'tango.cards.v1';
 const KEY_SET = 'tango.settings.v1';
 const DAY = 24 * 60 * 60 * 1000;
@@ -218,7 +218,7 @@ function promptText(deck) {
 }
 $('copy-prompt').addEventListener('click', async () => {
   const text = promptText($('paste-deck').value.trim());
-  try { await navigator.clipboard.writeText(text); toast('コピーしました。Claude アプリに貼ってください'); }
+  try { await navigator.clipboard.writeText(text); toast('コピーしました。AI アプリに貼ってください'); }
   catch { $('paste-text').value = text; toast('コピーできなかったので欄に出しました。手でコピーしてください'); }
 });
 
