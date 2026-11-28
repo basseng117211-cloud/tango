@@ -19,6 +19,17 @@ python -m http.server 8765 --bind 127.0.0.1
 ```
 → ブラウザで http://127.0.0.1:8765/ を開く（index.html を直接開いても動くが、オフライン用の仕組みは働かない）
 
+## 公開（GitHub Pages）
+
+- 公開先：https://basseng117211-cloud.github.io/tango/ （リポジトリ basseng117211-cloud/tango・Public）
+- 送るのは app/ の中身だけ。更新するときは、コミットしてから単語帳フォルダで：
+
+```
+git subtree split --prefix app -b pages
+git push pages pages:main
+```
+（sw.js の `CACHE` の番号を上げておくと、iPhone 側も新しい版に切りかわる）
+
 ## カードの作り方（AI 代 0 円）
 
 1. アプリの「追加 → 写真から」で頼み文をコピー
