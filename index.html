@@ -78,13 +78,15 @@
       <ol class="steps">
         <li>下のボタンで <b>Claude への頼み文</b> をコピー</li>
         <li>Claude アプリで教科書などの写真を付けて、頼み文を貼って送る</li>
-        <li>返ってきた答えを全部コピーして、下の欄に貼る</li>
+        <li>答えの枠の右上のコピーボタンを押す</li>
+        <li>ここに戻って「貼って読み取る」</li>
       </ol>
       <label class="field">科目
         <input id="paste-deck" list="deck-list" placeholder="例：英単語、生物、日本史">
       </label>
-      <button id="copy-prompt" class="btn primary">頼み文をコピー</button>
-      <label class="field">貼り付け欄
+      <button id="copy-prompt" class="btn">① 頼み文をコピー</button>
+      <button id="paste-clip" class="btn primary big">② 貼って読み取る</button>
+      <label class="field">貼り付け欄（手で貼るときはここに貼って「読み取る」）
         <textarea id="paste-text" rows="8" placeholder="光合成 | 植物が光で養分を作るはたらき | メモ"></textarea>
       </label>
       <button id="paste-read" class="btn">読み取る</button>

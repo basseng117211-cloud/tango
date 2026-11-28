@@ -1,6 +1,6 @@
 'use strict';
 // 単語帳 本体。データはブラウザの localStorage に置く。
-const VERSION = '0.1.0';
+const VERSION = '0.2.0';
 const KEY_CARDS = 'tango.cards.v1';
 const KEY_SET = 'tango.settings.v1';
 const DAY = 24 * 60 * 60 * 1000;
@@ -213,6 +213,7 @@ function promptText(deck) {
     '・写真に載っている、覚えるべき語だけを出す',
     '・前置きやまとめは書かず、カードの行だけを出す',
     '・「|」は区切りにだけ使う',
+    '・全部の行を1つのコードブロック（```）に入れる（コピーボタンで一度に写せるように）',
   ].filter((l, i) => l || i === 2).join('\n');
 }
 $('copy-prompt').addEventListener('click', async () => {
@@ -241,6 +242,18 @@ function parsePasted(text) {
   }
   return out;
 }
+
+// クリップボードの中身を貼って、そのまま読み取る
+$('paste-clip').addEventListener('click', async () => {
+  try {
+    const t = await navigator.clipboard.readText();
+    if (!t.trim()) { toast('クリップボードが空です'); return; }
+    $('paste-text').value = t;
+    $('paste-read').click();
+  } catch {
+    toast('貼れませんでした。欄を長押しして「ペースト」してください');
+  }
+});
 
 let pending = [];
 $('paste-read').addEventListener('click', () => {

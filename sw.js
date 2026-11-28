@@ -1,6 +1,6 @@
 // 電波がなくても開けるように、アプリのファイルを手元にとっておく。
 // アプリを直したら CACHE の番号を上げる（上げないと古いままになる）。
-const CACHE = 'tango-v1';
+const CACHE = 'tango-v2';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'manifest.webmanifest', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', (e) => {
